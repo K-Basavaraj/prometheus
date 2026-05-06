@@ -1,0 +1,12 @@
+groups:
+- name: cpu_utilization
+  labels:
+    team: myteam
+  rules:
+  - alert: cpu_utilizatrion_alert
+    expr:  100 - (avg by (instance) (rate(node_cpu_seconds_total{node = "idle"}[5m])* 100)) > 0.1 #normally 70 is the threshold for cpu utilization, you can change it as per your requirement
+    for: 1m 
+    keep_firing_for: 30s 
+    labels:
+      severity: critical 
+      summary: cpu utilization is high

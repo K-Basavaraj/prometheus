@@ -1,0 +1,14 @@
+groups:
+- name: InstanceDownAlerts # The name of the alert group. This is used to identify the group in Alertmanager and can be any string.
+  # The labels to add to all alerts in this group.
+  labels:
+    team: myteam
+  rules:
+  - alert: InstanceDownAlert # The name of the alert. This is used to identify the alert in Alertmanager and can be any string.
+    expr: up < 1 # The expression to evaluate. This is a PromQL expression that returns a vector of time series. In this case, it checks if the "up" metric is less than 1, which indicates that an instance is down.
+    for: 1m # The duration for which the expression must be true before the alert is triggered. In this case, the alert will only be triggered if the instance is down for at least 1 minute.
+    keep_firing_for: 30s # The duration for which the alert will continue to fire after it has been triggered. In this case, the alert will continue to fire for 10 minutes after it has been triggered, even if the instance comes back up.
+    labels:
+      severity: critical # The labels to add to the alert when it is triggered. In this case, the alert will have a label "severity" with the value "critical". This can be used to route the alert to the appropriate team or notification channel in Alertmanager.
+    annotations:
+      summary: Instance is down
